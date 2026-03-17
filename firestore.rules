@@ -1,0 +1,139 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ========================================
+    // FUNÇÃO AUXILIAR - Verificar se é admin
+    // ========================================
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    
+    // ========================================
+    // SISTEMA DE ADMINS
+    // ========================================
+    match /admins/{adminId} {
+      allow read: if request.auth != null;
+      // Apenas o admin principal (com username 'admin') pode adicionar/remover admins
+      allow write: if request.auth != null && 
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.isPrimary == true;
+    }
+    
+    // ========================================
+    // USUÁRIOS
+    // ========================================
+
+    // Documento principal do usuário - apenas o próprio usuário
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Perfil público - TODOS podem ler e escrever (para permitir batch.set com merge)
+    match /users/{uid}/profile/public {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Perfil privado - apenas o próprio usuário
+    match /users/{uid}/profile/private {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    
+    // Likes em perfis
+    match /users/{uid}/profileLikes/{likeId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid != uid;
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+    
+    // Lista de amigos - qualquer autenticado pode adicionar (necessário para aceitar convites)
+    match /users/{uid}/friends/{friendId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    
+    // Check-ins - apenas o próprio usuário
+    match /users/{uid}/checkIns/{checkInId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Coin transactions subcollection
+    match /users/{uid}/transactions/{transactionId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Activity feed subcollection
+    match /users/{uid}/activityFeed/{activityId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Outros dados do usuário - apenas o próprio usuário
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    
+    // ========================================
+    // CONVITES DE AMIZADE
+    // ========================================
+    match /friendRequests/{requestId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null;
+    }
+    
+    // ========================================
+    // POSTS
+    // ========================================
+    match /posts/{postId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && isAdmin(); // Apenas admins podem criar posts
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
+      
+      // Comentários - qualquer um pode criar, dono ou admin podem deletar
+      match /comments/{commentId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null;
+        allow update: if request.auth != null && resource.data.userId == request.auth.uid;
+        allow delete: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
+      }
+      
+      // Likes
+      match /likes/{likeId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null;
+        allow delete: if request.auth != null;
+      }
+    }
+    
+    // ========================================
+    // GAMIFICATION - Coin Transactions
+    // ========================================
+    match /coinTransactions/{transactionId} {
+      // Users can read their own transactions
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      // Users can create transactions for themselves
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+    }
+
+    // ========================================
+    // DESAFIOS (Challenges)
+    // ========================================
+    match /challenges/{challengeId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null;
+    }
+
+    // ========================================
+    // COLLECTION GROUP - Permitir busca em perfis públicos
+    // ========================================
+    match /{path=**}/profile/public {
+      allow read: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,93 @@
+# EAS Build Ignore File
+
+# Node modules
+node_modules/
+
+# Native folders (Expo Prebuild/CNG generates these)
+ios/
+android/
+
+# Expo
+.expo/
+.expo-shared/
+
+# Cache
+.metro-cache/
+.haste_map_cache/
+.cache/
+
+# Git
+.git/
+.gitignore
+
+# Claude Code
+.claude/
+
+# Documentation (not needed for build)
+_docs/
+*.md
+store-assets/
+
+# Legacy status docs
+ACTION_REQUIRED.md
+CURRENT_STATUS.md
+FINAL_SUMMARY.md
+FIREBASE_ACCESS_GUIDE.md
+IMPLEMENTATION_COMPLETE.md
+IMPLEMENTATION_PLAN.md
+NEXT_STEPS.md
+PHASE1_COMPLETE.md
+START_HERE.md
+
+# Test files
+__tests__/
+**/*.test.*
+**/*.spec.*
+jest.config.*
+jest.setup.js
+coverage/
+
+# Dev scripts
+*.bat
+*.ps1
+scripts/
+
+# Dev tools
+.eslintrc.js
+.prettierrc
+eslint.config.js
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+nul
+
+# Temp files
+*.tmp
+*.temp
+*.backup
+*.bak
+*.orig
+
+# Firebase extras
+firestore.rules.simple
+dataconnect-generated/
+dataconnect/
+
+# Unused video file
+assets/images/anime_images/login.webm

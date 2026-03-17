@@ -1,0 +1,93 @@
+{
+  "expo": {
+    "name": "Focae",
+    "slug": "focae-novo",
+    "version": "0.6.3",
+    "orientation": "portrait",
+    "icon": "./assets/images/foca.png",
+    "scheme": "focae",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.batataproductions.focae",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "companyName": "Batata Productions"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/foca.png",
+        "backgroundColor": "#f0f0f0"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.batataproductions.focae",
+      "softwareKeyboardLayoutMode": "pan",
+      "permissions": [
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.WAKE_LOCK",
+        "com.android.alarm.permission.SET_ALARM",
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ],
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "@react-native-firebase/app",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ],
+      "@react-native-google-signin/google-signin",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/foca_intro.gif",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#f0f0f0"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/foca.png",
+          "color": "#ffffff",
+          "defaultChannel": "default"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "abe7b574-6c6a-44cc-9102-e5fdfa121232"
+      }
+    },
+    "owner": "darktomcat",
+    "runtimeVersion": "1.0.0",
+    "updates": {
+      "url": "https://u.expo.dev/1bbf3cf7-1bfb-4341-900e-e4f1c7c9eda7"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "1084732932757",
+    "project_id": "focae-novo",
+    "storage_bucket": "focae-novo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1084732932757:android:d2e0bf02c3a063b123d19c",
+        "android_client_info": {
+          "package_name": "com.batataproductions.focae"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1084732932757-jn5jo1lvoogso8jmveq31n14petvc2nt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.batataproductions.focae",
+            "certificate_hash": "cc792857450e9be611d688329356cb5579f21394"
+          }
+        },
+        {
+          "client_id": "1084732932757-lagltb7smq1fgj9vm09hbr1u8qsn2em4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.batataproductions.focae",
+            "certificate_hash": "e68de383f90ffa5ad7173ad5d8c9c0bf711d0854"
+          }
+        },
+        {
+          "client_id": "1084732932757-eg4587gu38j0gdcpko0i66qiv6c5sjo6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCO_i6QFr4lSV29D_hvtAQM00zpVnMSdOU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1084732932757-eg4587gu38j0gdcpko0i66qiv6c5sjo6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
